@@ -3,12 +3,11 @@
 from conftest import DEFAULT_USER
 from models.user import User
 from pages.login_page import LoginPage
+from utils.data_generator import generate_unique_email
 
 # Test data constants for negative scenarios
 INVALID_EMAIL = "testQAgmailcom"
 INVALID_PASSWORD = "test"
-UNREGISTERED_EMAIL = "testQA@gmail.com"
-
 
 def test_valid_login_success(driver):
     """Verify successful login with valid credentials"""
@@ -52,7 +51,7 @@ def test_with_valid_email_and_invalid_password(driver):
 def test_login_unregistered_user(driver):
     """Verify error alert appears for a non-existent user"""
     login_page = LoginPage(driver)
-    user = User(UNREGISTERED_EMAIL, DEFAULT_USER.password)
+    user = User(generate_unique_email(), DEFAULT_USER.password)
 
     login_page.open_login_page()
     login_page.fill_login_form(user)

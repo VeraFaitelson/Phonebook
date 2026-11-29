@@ -1,18 +1,27 @@
 """Pytest fixtures for browser setup and user authentication"""
 
 import logging
+import os
+
 import pytest
+from dotenv import load_dotenv
 from selenium import webdriver
 
 from models.user import User
-from pages.login_page import LoginPage
-from pages.contacts_page import ContactsPage
 from pages.add_contact_page import ContactPage
+from pages.contacts_page import ContactsPage
+from pages.login_page import LoginPage
 from utils.data_generator import generate_contact
 from utils.logger_config import configure_logger
 
+load_dotenv()
+
 BASE_URL = "https://telranedu.pages.dev"
-DEFAULT_USER = User("qa_portfolio_user@gmail.com", "TestPass!12345")
+
+DEFAULT_USER = User(
+    email=os.getenv("TEST_USER_EMAIL", ""),
+    password=os.getenv("TEST_USER_PASSWORD", ""),
+)
 
 configure_logger()
 logger = logging.getLogger(__name__)

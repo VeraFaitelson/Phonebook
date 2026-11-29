@@ -1,0 +1,2 @@
+TEST_USER_EMAIL=your_test_email@example.com
+TEST_USER_PASSWORD=your_secure_password
