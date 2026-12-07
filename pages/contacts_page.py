@@ -101,9 +101,10 @@ class ContactsPage(BasePage):
         return len(self.driver.find_elements(*self.CONTACTS_CARDS))
 
     def open_first_contact(self):
-        """Clicks on the first visible contact card in the list"""
-        cards = self.wait.until(EC.visibility_of_all_elements_located(self.CONTACTS_CARDS))
-        cards[0].click()
+        """Clicks on the first visible contact card in the list and waits for details view"""
+        first_card = self.wait.until(EC.element_to_be_clickable(self.CONTACTS_CARDS))
+        first_card.click()
+        self.wait.until(EC.visibility_of_element_located(self.DETAILS_CARD))
 
     def remove_contact(self):
         """Clicks 'Remove' and waits until the card count decreases by one"""
