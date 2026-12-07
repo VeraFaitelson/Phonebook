@@ -20,7 +20,7 @@ jobs:
         env:
           TEST_USER_EMAIL: ${{ secrets.TEST_USER_EMAIL }}
           TEST_USER_PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
-        run: pytest tests/test_login.py --browser chrome --headless --alluredir=allure-results
+        run: pytest tests/ --browser chrome --headless --alluredir=allure-results
 
       - name: Upload Allure results (Chrome)
         if: always()
@@ -45,7 +45,7 @@ jobs:
         env:
           TEST_USER_EMAIL: ${{ secrets.TEST_USER_EMAIL }}
           TEST_USER_PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
-        run: pytest tests/test_login.py --browser firefox --headless --alluredir=allure-results
+        run: pytest tests/ --browser firefox --headless --alluredir=allure-results
 
       - name: Upload Allure results (Firefox)
         if: always()
