@@ -4,7 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f3bda910-7591-4ac6-9e7c-65cad087626b" name="Changes" comment="update" />
+    <list default="true" id="f3bda910-7591-4ac6-9e7c-65cad087626b" name="Changes" comment="update">
+      <change beforePath="$PROJECT_DIR$/.github/workflows/ui-tests.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/ui-tests.yml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -357,7 +359,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796667143303</updated>
     </task>
-    <option name="localTasksCounter" value="17" />
+    <task id="LOCAL-00017" summary="update">
+      <option name="closed" value="true" />
+      <created>1796667486099</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1796667486099</updated>
+    </task>
+    <option name="localTasksCounter" value="18" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
