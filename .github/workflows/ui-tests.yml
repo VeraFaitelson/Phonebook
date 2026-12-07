@@ -16,7 +16,7 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      - name: Run UI tests (Chrome)
+      - name: Run Phonebook UI tests (Chrome)
         env:
           TEST_USER_EMAIL: ${{ secrets.TEST_USER_EMAIL }}
           TEST_USER_PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
@@ -24,7 +24,7 @@ jobs:
 
       - name: Upload Allure results (Chrome)
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: allure-results-chrome
           path: allure-results
@@ -41,7 +41,7 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      - name: Run UI tests (Firefox)
+      - name: Run Phonebook UI tests (Firefox)
         env:
           TEST_USER_EMAIL: ${{ secrets.TEST_USER_EMAIL }}
           TEST_USER_PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
@@ -49,7 +49,7 @@ jobs:
 
       - name: Upload Allure results (Firefox)
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: allure-results-firefox
           path: allure-results
